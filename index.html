@@ -425,7 +425,7 @@
 
 </div><!-- end page-content -->
 
-<script type="module" crossorigin src="https://cdn.askmybrand.ai/client/dist/fiderinews/assets/index-fiderinews.js"></script>
+<script type="module" crossorigin src="https://cdn.askmybrand.ai/client/dist/recmanagement/assets/index-recmanagement.js"></script>
 
 <script>
 // ponytail: the borrowed fiderinews bundle ships its own branding inside a shadow root.
@@ -444,16 +444,6 @@ function widgetInput(){
   const root = document.getElementById('ai-search-client')?.shadowRoot;
   return root ? root.querySelector('input') : null;
 }
-
-(function brandWidget(tries){
-  const root = document.getElementById('ai-search-client')?.shadowRoot;
-  const input = root && root.querySelector('input');
-  if (!input) return tries < 60 && setTimeout(() => brandWidget(tries + 1), 250);
-  const style = document.createElement('style');
-  style.textContent = BRAND_CSS;
-  root.appendChild(style);
-  input.placeholder = 'Ask Recreation Management';
-})(0);
 
 // Prompt click → fill the widget's input (React-controlled, so use the native setter).
 document.querySelectorAll('.prompts button').forEach(btn => {
