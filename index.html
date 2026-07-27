@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ask Recreation Management | Recreation Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1A5582;          /* brand primary — nav, footer, headings */
+    --blue-dark:#12405F;
+    --blue-light:#409AC7;    /* secondary accent */
+    --orange:#FF8C00;        /* highlight accent */
+    --ink:#000;
+    --gray:#676565;
+    --line:#707070;          /* section heading rule */
+    --line-soft:#E6E6E6;
+    --wash:#F7F7F7;
+    --container:1280px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Lato',Helvetica,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    color:var(--ink);
+    background:#fff;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--blue);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  img{max-width:100%;display:block;}
+  .container{max-width:var(--container);margin:0 auto;padding:0 24px;}
+
+  /* ---------- logo header ---------- */
+  .brand-header{padding:34px 0 0;}
+  .brand-header .row{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    gap:30px;flex-wrap:wrap;
+  }
+  .brand-header .logo{width:min(430px,72vw);}
+
+  /* ---------- logo wordmark (fallback when the hosted logo file isn't reachable) ---------- */
+  .wordmark{display:flex;align-items:center;gap:16px;}
+  .wordmark .mark{line-height:1;}
+  .wordmark .mark .a{
+    display:block;font-size:clamp(30px,4.4vw,42px);font-weight:900;
+    color:var(--blue);letter-spacing:-.02em;
+  }
+  .wordmark .mark .b{
+    display:block;text-align:right;font-size:clamp(15px,2.2vw,21px);
+    font-weight:900;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--ink);margin-top:1px;
+  }
+  .wordmark .tagline{
+    border-left:1px solid #B9B9B9;padding-left:16px;
+    font-size:10px;font-weight:900;line-height:1.5;letter-spacing:.02em;
+    text-transform:uppercase;color:var(--ink);width:21em;
+  }
+  @media(max-width:560px){.wordmark .tagline{display:none;}}
+  .utility{
+    display:flex;gap:36px;
+    font-size:14px;color:var(--gray);
+    padding-bottom:4px;
+  }
+  .utility a{color:var(--gray);}
+  .brand-rule{border-top:1px solid var(--line-soft);margin-top:18px;}
+
+  /* ---------- breadcrumb ---------- */
+  .crumbs{
+    padding:14px 0 0;font-size:13px;color:var(--gray);
+  }
+  .crumbs span{color:var(--line);margin:0 7px;}
+
+  /* ---------- section heading (matches site pattern) ---------- */
+  .section-head{
+    font-size:32px;line-height:1.35;font-weight:700;
+    color:var(--blue);margin:0 0 18px;
+    padding-bottom:6px;border-bottom:1px solid var(--line);
+  }
+  .section-head.sm{font-size:24px;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    margin-top:26px;
+    background:linear-gradient(115deg,var(--blue-dark) 0%,var(--blue) 52%,#20668F 100%);
+    color:#fff;position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;top:-30%;right:-6%;
+    width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(64,154,199,.42) 0%,rgba(64,154,199,0) 68%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:5px;
+    background:linear-gradient(90deg,var(--blue-light) 0%,var(--blue-light) 62%,var(--orange) 62%);
+  }
+  .hero .container{padding:44px 24px 46px;position:relative;}
+  .kicker{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:#9FD3EA;margin-bottom:16px;
+  }
+  .kicker .pulse{
+    width:8px;height:8px;border-radius:50%;background:var(--orange);
+    box-shadow:0 0 0 0 rgba(255,140,0,.7);animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(255,140,0,.6);}
+    70%{box-shadow:0 0 0 10px rgba(255,140,0,0);}
+    100%{box-shadow:0 0 0 0 rgba(255,140,0,0);}
+  }
+  .hero h1{
+    font-size:clamp(30px,4vw,48px);font-weight:900;line-height:1.12;
+    margin:0 0 14px;max-width:20ch;letter-spacing:-.01em;
+  }
+  .hero h1 em{font-style:normal;color:#9FD3EA;}
+  .hero p.lede{
+    font-size:19px;font-weight:400;line-height:1.55;
+    color:rgba(255,255,255,.9);margin:0;max-width:60ch;
+  }
+  .hero .stats{
+    display:flex;gap:44px;flex-wrap:wrap;margin-top:30px;
+    padding-top:24px;border-top:1px solid rgba(255,255,255,.22);
+  }
+  .stat .n{font-size:30px;font-weight:900;line-height:1;color:#fff;}
+  .stat .l{
+    font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    color:rgba(255,255,255,.72);margin-top:7px;
+  }
+
+  /* ---------- two-column body (site layout--twocol) ---------- */
+  .layout{
+    display:grid;grid-template-columns:minmax(0,1fr) 372px;
+    gap:52px;padding:46px 0 10px;
+  }
+
+  /* ---------- widget panel ---------- */
+  .ask-panel{
+    background:var(--wash);border:1px solid var(--line-soft);
+    border-top:4px solid var(--blue);
+    padding:28px 28px 30px;
+  }
+  .ask-panel .hint{
+    font-size:14px;color:var(--gray);margin:0 0 18px;
+  }
+  #ask-my-brand-widget{margin-top:4px;}
+
+  /* ---------- prose ---------- */
+  .prose h2{
+    font-size:28px;font-weight:700;color:var(--ink);
+    margin:38px 0 10px;line-height:1.25;
+  }
+  .prose p{font-size:16px;line-height:1.65;color:#2C2C2C;margin:0 0 14px;}
+
+  /* ---------- how it works ---------- */
+  .steps{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+    border:1px solid var(--line-soft);margin-top:22px;
+  }
+  .step{padding:24px 22px;border-right:1px solid var(--line-soft);}
+  .step:last-child{border-right:none;}
+  .step .n{
+    font-size:13px;font-weight:900;letter-spacing:.1em;
+    color:var(--orange);margin-bottom:10px;
+  }
+  .step h3{font-size:18px;font-weight:700;color:var(--blue);margin:0 0 7px;line-height:1.3;}
+  .step p{font-size:14px;line-height:1.6;color:var(--gray);margin:0;}
+
+  /* ---------- coverage chips ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;}
+  .chip{
+    font-size:13px;font-weight:700;color:var(--blue);
+    background:#EAF2F8;border:1px solid #CFE2EE;
+    padding:7px 13px;border-radius:2px;
+  }
+
+  /* ---------- sidebar prompt list (Rec News pattern) ---------- */
+  .sidebar{min-width:0;}
+  .prompts{list-style:none;margin:0;padding:0;}
+  .prompts li{border-bottom:1px solid var(--line-soft);}
+  .prompts button{
+    all:unset;box-sizing:border-box;display:block;width:100%;
+    font-family:inherit;font-size:17px;font-weight:700;line-height:1.35;
+    color:var(--ink);cursor:pointer;
+    padding:15px 26px 15px 0;position:relative;
+    transition:color .15s ease,padding-left .15s ease;
+  }
+  .prompts button::after{
+    content:"›";position:absolute;right:6px;top:50%;transform:translateY(-52%);
+    font-size:22px;font-weight:400;color:var(--line-soft);
+    transition:color .15s ease,right .15s ease;
+  }
+  .prompts button:hover{color:var(--blue);padding-left:5px;}
+  .prompts button:hover::after{color:var(--orange);right:0;}
+  .prompts button:focus-visible{outline:2px solid var(--blue-light);outline-offset:2px;}
+  .prompts .topic{
+    display:block;font-size:11px;font-weight:900;letter-spacing:.11em;
+    text-transform:uppercase;color:var(--orange);margin-bottom:5px;
+  }
+  .sidebar .note{
+    font-size:13px;line-height:1.55;color:var(--gray);
+    margin:16px 0 0;
+  }
+  .promo{
+    margin-top:34px;background:var(--blue);color:#fff;padding:24px;
+  }
+  .promo h3{font-size:20px;font-weight:900;margin:0 0 8px;line-height:1.25;}
+  .promo p{font-size:14px;line-height:1.6;color:rgba(255,255,255,.86);margin:0 0 16px;}
+  .btn{
+    display:inline-block;background:#fff;color:var(--blue);
+    font-size:14px;font-weight:700;padding:9px 16px;
+  }
+  .btn:hover{background:#EAF2F8;text-decoration:none;}
+  .btn.solid{background:var(--blue);color:#fff;}
+  .btn.solid:hover{background:var(--blue-dark);}
+
+  /* ---------- footer: Ask My Brand strip ---------- */
+  .demo-strip{
+    margin-top:46px;background:var(--wash);
+    border-top:1px solid var(--line-soft);
+  }
+  .demo-strip .container{
+    padding:22px 24px 26px;display:flex;align-items:center;
+    justify-content:space-between;gap:18px;flex-wrap:wrap;
+  }
+  .demo-strip .txt{font-size:14px;color:var(--gray);}
+  .demo-strip .txt strong{color:var(--ink);}
+
+  @media(max-width:1000px){
+    .layout{grid-template-columns:1fr;gap:40px;padding-top:34px;}
+    .steps{grid-template-columns:1fr;}
+    .step{border-right:none;border-bottom:1px solid var(--line-soft);}
+    .step:last-child{border-bottom:none;}
+  }
+  @media(max-width:640px){
+    .section-head{font-size:26px;}
+    .hero .stats{gap:26px;}
+    .utility{gap:20px;font-size:13px;}
+  }
+
+  /* ---------- password gate ---------- */
+  .password-overlay{
+    position:fixed;inset:0;z-index:10000;
+    display:flex;align-items:center;justify-content:center;padding:20px;
+    background:linear-gradient(-45deg,var(--blue-dark),var(--blue),#20668F,var(--blue-light));
+    background-size:400% 400%;animation:gradientShift 16s ease infinite;
+  }
+  @keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .password-box{
+    background:#fff;padding:44px 40px;max-width:420px;width:100%;
+    text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.35);
+    border-top:5px solid var(--orange);
+  }
+  .password-box img{width:230px;margin:0 auto 22px;}
+  .password-box h2{font-size:20px;font-weight:700;color:var(--blue);margin:0 0 .4rem;}
+  .password-box p{color:var(--gray);font-size:14px;margin:0 0 1.4rem;}
+  .password-box input{
+    width:100%;padding:.85rem 1rem;border:1px solid var(--line-soft);
+    font-size:1rem;font-family:inherit;margin-bottom:.9rem;outline:none;
+    transition:border-color .2s;
+  }
+  .password-box input:focus{border-color:var(--blue-light);}
+  .password-box button{
+    width:100%;padding:.85rem 1.5rem;background:var(--blue);color:#fff;
+    border:none;font-size:1rem;font-weight:700;font-family:inherit;
+    cursor:pointer;transition:background .2s;
+  }
+  .password-box button:hover{background:var(--blue-dark);}
+  .password-box .error{color:#B4402E;font-size:.85rem;margin:.8rem 0 0;display:none;}
+  .page-content{display:none}
+  .page-content.unlocked{display:block}
+</style>
+</head>
+<body>
+
+<div class="password-overlay" id="passwordOverlay">
+  <div class="password-box">
+    <img src="/sites/default/files/LOGO%20RM%20WITH%20TAGLINE%20on%20the%20RIGHT_FINAL.png" alt="Recreation Management" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <div class="wordmark" style="display:none;justify-content:center;margin-bottom:22px">
+      <div class="mark"><span class="a">Recreation</span><span class="b">Management</span></div>
+    </div>
+    <h2>Ask Recreation Management</h2>
+    <p>Please enter password to view this demo.</p>
+    <input type="password" id="passwordInput" placeholder="Enter password" onkeypress="if(event.key==='Enter')checkPassword()"/>
+    <button onclick="checkPassword()">Access Demo</button>
+    <p class="error" id="errorMsg">Incorrect password. Please try again.</p>
+  </div>
+</div>
+
+<div class="page-content" id="pageContent">
+
+  <!-- ===== logo header ===== -->
+  <header class="brand-header">
+    <div class="container">
+      <div class="row">
+        <a href="https://recmanagement.com/" aria-label="Recreation Management">
+          <!-- served in-site this resolves to the real logo; falls back to the CSS wordmark elsewhere -->
+          <img class="logo" src="/sites/default/files/LOGO%20RM%20WITH%20TAGLINE%20on%20the%20RIGHT_FINAL.png" alt="Recreation Management — Ideas and Solutions for Recreation, Sports and Fitness Facilities" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="wordmark" style="display:none">
+            <div class="mark"><span class="a">Recreation</span><span class="b">Management</span></div>
+            <div class="tagline">Ideas and Solutions for Recreation, Sports and Fitness Facilities</div>
+          </div>
+        </a>
+        <div class="utility">
+          <a href="https://recmanagement.com/subscriptions">Subscribe</a>
+          <a href="https://recmanagement.com/resource/153255/advertise">Advertise</a>
+          <a href="https://recmanagement.com/contact-us">Contact Us</a>
+        </div>
+      </div>
+      <div class="brand-rule"></div>
+      <div class="crumbs">
+        <a href="https://recmanagement.com/">Home</a><span>/</span>Ask Recreation Management
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== hero ===== -->
+  <section class="hero">
+    <div class="container">
+      <div class="kicker"><span class="pulse"></span>Ask Recreation Management</div>
+      <h1>Twenty years of industry reporting, <em>answered instantly.</em></h1>
+      <p class="lede">Every feature, State of the Industry Report, webinar and Buyers Guide listing — searchable in plain language. Ask the question you'd ask a colleague, and get an answer built from our own reporting, with the source cited.</p>
+      <div class="stats">
+        <div class="stat"><div class="n">20 yrs</div><div class="l">Archive &amp; Industry Reports</div></div>
+        <div class="stat"><div class="n">1,300+</div><div class="l">Buyers Guide Categories</div></div>
+        <div class="stat"><div class="n">1,000+</div><div class="l">Companies Listed</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== body ===== -->
+  <div class="container">
+    <div class="layout">
+
+      <main>
+        <h2 class="section-head">Ask a Question</h2>
+        <div class="ask-panel">
+          <p class="hint">Aquatics, parks and recreation, sports facilities, fitness, design and construction, programming, operating costs — ask anything our editorial covers.</p>
+          <div id="ask-my-brand-widget">
+            <div id="ai-search-client"></div>
+          </div>
+        </div>
+
+        <div class="prose">
+          <h2>Built on Recreation Management's own reporting</h2>
+          <p>Readers arrive with a specific problem: a natatorium that needs to host competition and community programming, a splash pad water management decision, a flooring spec for a multi-use gym. The answer is usually somewhere in twenty years of features, trend reports and webinars — but only if they know which issue to look in.</p>
+          <p>Ask Recreation Management closes that gap. It reads the archive, answers in plain language, and links straight back to the article, report or webinar the answer came from.</p>
+        </div>
+
+        <h2 class="section-head sm" style="margin-top:38px;">How It Works</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="n">01</div>
+            <h3>Keeps readers on-site</h3>
+            <p>Answers come from Recreation Management's features, research and webinars instead of sending readers off to Google or an outside AI tool.</p>
+          </div>
+          <div class="step">
+            <div class="n">02</div>
+            <h3>Cites every source</h3>
+            <p>Each answer links back to the article, report or webinar behind it, so trust and traffic both stay with the publication.</p>
+          </div>
+          <div class="step">
+            <div class="n">03</div>
+            <h3>Drops into any page</h3>
+            <p>One embeddable widget works on the homepage, the Content Library, the Buyers Guide or an individual article — no rebuild required.</p>
+          </div>
+        </div>
+
+        <h2 class="section-head sm" style="margin-top:38px;">What It Covers</h2>
+        <div class="chips">
+          <span class="chip">Aquatics &amp; Natatoriums</span>
+          <span class="chip">Parks &amp; Recreation</span>
+          <span class="chip">Sports Facilities</span>
+          <span class="chip">Fitness &amp; Wellness</span>
+          <span class="chip">Playgrounds &amp; Splash Play</span>
+          <span class="chip">Surfaces &amp; Flooring</span>
+          <span class="chip">Design &amp; Construction</span>
+          <span class="chip">Programming</span>
+          <span class="chip">Operations &amp; Maintenance</span>
+          <span class="chip">State of the Industry</span>
+          <span class="chip">Buyers Guide</span>
+          <span class="chip">Webinar Library</span>
+        </div>
+      </main>
+
+      <aside class="sidebar">
+        <h2 class="section-head sm">Try Asking</h2>
+        <ul class="prompts">
+          <li><button type="button"><span class="topic">Surfaces</span>Which indoor sports flooring works best for a multi-use gym?</button></li>
+          <li><button type="button"><span class="topic">Aquatics</span>What aquatic programming ideas actually boost revenue?</button></li>
+          <li><button type="button"><span class="topic">Facilities</span>How can nonconventional structures extend my facility's season?</button></li>
+          <li><button type="button"><span class="topic">Industry Report</span>What are the average operating costs and revenue trends by facility type?</button></li>
+          <li><button type="button"><span class="topic">Design</span>What should I know before designing a competition natatorium?</button></li>
+          <li><button type="button"><span class="topic">College Sports</span>What's driving design trends in college sports facilities?</button></li>
+          <li><button type="button"><span class="topic">Adventure</span>How do climbing walls, ninja courses and challenge courses compare?</button></li>
+          <li><button type="button"><span class="topic">Splash Play</span>How do I choose a water management system for a spray park?</button></li>
+          <li><button type="button"><span class="topic">Playgrounds</span>What are the key takeaways from the National Study of Playgrounds?</button></li>
+          <li><button type="button"><span class="topic">Parks</span>How do I start proactive asset management for park assets?</button></li>
+        </ul>
+        <p class="note">Prompts drawn from current features, the 2026 State of the Industry Report and the webinar library.</p>
+
+        <div class="promo">
+          <h3>2026 State of the Industry Report</h3>
+          <p>The latest trends in managed recreation, sports and fitness facilities — surveyed, summarized and fully answerable above.</p>
+          <a class="btn" href="https://recmanagement.com/industry-research">Read More</a>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ===== footer: Ask My Brand only ===== -->
+  <footer class="demo-strip">
+    <div class="container">
+      <div class="txt"><strong>Ask My Brand</strong> — AI answers sourced from your own archive. A Continuum DXP product.</div>
+      <a class="btn solid" href="https://askmybrand.ai">askmybrand.ai</a>
+    </div>
+  </footer>
+
+</div><!-- end page-content -->
+
+<script type="module" crossorigin src="https://cdn.askmybrand.ai/client/dist/fiderinews/assets/index-fiderinews.js"></script>
+
+<script>
+// ponytail: the borrowed fiderinews bundle ships its own branding inside a shadow root.
+// Restyle + relabel it from out here; delete this whole block once the recmanagement build exists.
+const BRAND_CSS = `
+  input{font-family:'Lato',Helvetica,Arial,sans-serif!important;font-size:16px!important;
+        border-radius:0!important;border:1px solid #E6E6E6!important;background:#fff!important;}
+  input:focus{outline:none!important;border-color:#409AC7!important;}
+  button{font-family:'Lato',Helvetica,Arial,sans-serif!important;font-weight:700!important;
+         background:#1A5582!important;border-radius:0!important;}
+  button:hover{background:#12405F!important;}
+  a{color:#1A5582!important;}
+`;
+
+function widgetInput(){
+  const root = document.getElementById('ai-search-client')?.shadowRoot;
+  return root ? root.querySelector('input') : null;
+}
+
+(function brandWidget(tries){
+  const root = document.getElementById('ai-search-client')?.shadowRoot;
+  const input = root && root.querySelector('input');
+  if (!input) return tries < 60 && setTimeout(() => brandWidget(tries + 1), 250);
+  const style = document.createElement('style');
+  style.textContent = BRAND_CSS;
+  root.appendChild(style);
+  input.placeholder = 'Ask Recreation Management';
+})(0);
+
+// Prompt click → fill the widget's input (React-controlled, so use the native setter).
+document.querySelectorAll('.prompts button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const topic = btn.querySelector('.topic');
+    const text = btn.textContent.replace(topic ? topic.textContent : '', '').trim();
+    const input = widgetInput();
+    if (!input) return console.log('Prompt selected (widget not ready):', text);
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    setter.call(input, text);
+    input.dispatchEvent(new Event('input', {bubbles:true}));
+    input.focus();
+    document.getElementById('ask-my-brand-widget').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+});
+</script>
+
+<script>
+function checkPassword(){
+  const password = document.getElementById('passwordInput').value;
+  const correctPassword = 'increaserevenue2026';
+  if(password === correctPassword){
+    document.getElementById('passwordOverlay').style.display = 'none';
+    document.getElementById('pageContent').classList.add('unlocked');
+    sessionStorage.setItem('demoAccess','granted');
+  } else {
+    document.getElementById('errorMsg').style.display = 'block';
+    document.getElementById('passwordInput').value = '';
+  }
+}
+if(sessionStorage.getItem('demoAccess') === 'granted'){
+  document.getElementById('passwordOverlay').style.display = 'none';
+  document.getElementById('pageContent').classList.add('unlocked');
+}
+</script>
+
+</body>
+</html>
